@@ -1,0 +1,29 @@
+# Example configuration for per‑observation FOM
+
+# Restrict analysis to these *clean* bands (Hz). If omitted, use full band.
+# clean_region_bands_hz:
+#   - [5.80e8, 6.10e8]
+#   - [6.50e8, 6.80e8]
+
+# Down‑weight known RFI bands a bit (handled via FrequencyWeight)
+downweight_known_bands: true
+known_band_weight: 0.8
+
+# Time weight: flat by default; could be diurnal (callable support can be added later)
+time_weight:
+  flat: 1.0
+
+# Frequency weight: flat unless overridden; if downweight_known_bands=true above, that is applied
+# frequency_weight:
+#   flat: 1.0
+
+# Policy multipliers (traffic‑light)
+policy_multipliers:
+  green: 1.0
+  amber: 1.25
+  red: 1.75
+
+# Traffic‑light classification thresholds using per‑freq metric ('occupancy' preferred)
+traffic_light:
+  green_lt: 0.20   # occupancy < 0.20 => green
+  red_gte:  0.60   # occupancy >= 0.60 => red

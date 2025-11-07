@@ -1,0 +1,23 @@
+[tool.black]
+line-length = 100
+target-version = ["py311", "py310", "py39"]
+
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "UP", "B", "C90"]
+ignore = ["E501"]
+
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+check_untyped_defs = true
+strict_optional = true
+packages = ["fomlib", "examples"]
+
+
+[tool.pytest.ini_options]
+addopts = "-ra"

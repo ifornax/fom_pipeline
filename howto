@@ -1,0 +1,5 @@
+# create folders & files (if you haven't already), then:
+make setup
+make test
+make lint
+make run ZARR=/path/to/obs.zarr KNOWN=known_rfi_catalog.csv CFG=configs/fom_config.yml

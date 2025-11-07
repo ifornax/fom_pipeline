@@ -1,0 +1,5 @@
+xarray
+zarr
+numpy
+pandas
+pyyaml
